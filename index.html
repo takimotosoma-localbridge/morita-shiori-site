@@ -206,7 +206,11 @@ footer .row{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bot
 footer b{color:var(--gd);display:block}
 footer .draft{display:inline-block;background:#fff3d6;color:#8a5a00;padding:2px 12px;border-radius:999px;margin-bottom:10px}
 @media(max-width:700px){footer .row{grid-template-columns:1fr}}
-.plogo{display:block;width:150px;max-width:80%;height:auto;margin:8px auto 0}.flogo{height:60px;width:auto;display:block;margin:0 0 14px}.support .wrap{position:relative}.rabbit{position:absolute;right:clamp(0px,2vw,24px);top:-6px;width:92px;height:auto;pointer-events:none}@media(max-width:760px){.rabbit{width:62px;top:-2px}.plogo{width:130px}}</style>
+.plogo{display:block;width:150px;max-width:80%;height:auto;margin:8px auto 0}.flogo{height:60px;width:auto;display:block;margin:0 0 14px}.support .wrap{position:relative}.rabbit{position:absolute;right:clamp(0px,2vw,24px);top:-6px;width:92px;height:auto;pointer-events:none}@media(max-width:760px){.rabbit{width:62px;top:-2px}.plogo{width:130px}}.rabbit{transform-origin:50% 100%;animation:kokuusa 4.2s ease-in-out infinite;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes kokuusa{0%,100%{transform:rotate(-3deg)}12%{transform:rotate(4deg)}24%{transform:rotate(-4deg)}36%{transform:rotate(3deg)}48%{transform:rotate(0)}62%{transform:translateY(0) scaleY(1)}68%{transform:translateY(0) scaleY(.94) scaleX(1.04)}78%{transform:translateY(-16px) scaleY(1.04)}88%{transform:translateY(0) scaleY(.96) scaleX(1.03)}94%{transform:translateY(0)}}
+.rabbit.hop{animation:kokuhop .7s ease-out 1}
+@keyframes kokuhop{0%{transform:translateY(0) scaleY(.92)}40%{transform:translateY(-26px) scaleY(1.06)}70%{transform:translateY(0) scaleY(.95)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.rabbit,.rabbit.hop{animation:none}}</style>
 </head>
 <body>
 
@@ -490,5 +494,5 @@ var SCHEDULE_SHEET_ID = "16y34qpKituFItWZtsdumr3LIR5wzQ5LMxnKMWIjjpMU"; // publi
   });
 })();
 </script>
-</body>
+<script>(function(){var r=document.querySelector('.rabbit');if(!r)return;function h(){r.classList.remove('hop');void r.offsetWidth;r.classList.add('hop');setTimeout(function(){r.classList.remove('hop')},750)}r.addEventListener('click',h);r.addEventListener('touchstart',h,{passive:true})})();</script></body>
 </html>
