@@ -494,5 +494,24 @@ var SCHEDULE_SHEET_ID = "16y34qpKituFItWZtsdumr3LIR5wzQ5LMxnKMWIjjpMU"; // publi
   });
 })();
 </script>
-<script>(function(){var r=document.querySelector('.rabbit');if(!r)return;function h(){r.classList.remove('hop');void r.offsetWidth;r.classList.add('hop');setTimeout(function(){r.classList.remove('hop')},750)}r.addEventListener('click',h);r.addEventListener('touchstart',h,{passive:true})})();</script></body>
+<script>(function(){var r=document.querySelector('.rabbit');if(!r)return;function h(){r.classList.remove('hop');void r.offsetWidth;r.classList.add('hop');setTimeout(function(){r.classList.remove('hop')},750)}r.addEventListener('click',h);r.addEventListener('touchstart',h,{passive:true})})();</script><script>
+(function(){
+  var box=document.querySelector(".voices");
+  if(!box||typeof SCHEDULE_SHEET_ID==="undefined"||!SCHEDULE_SHEET_ID)return;
+  function parseCSV(s){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<s.length;i++){ch=s[i];if(q){if(ch=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=""}else if(ch=="\n"){row.push(c);r.push(row);row=[];c=""}else if(ch!="\r")c+=ch}row.push(c);r.push(row);return r}
+  var url="https://docs.google.com/spreadsheets/d/"+SCHEDULE_SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent("応援の声")+"&_="+Date.now();
+  fetch(url).then(function(r){return r.text()}).then(function(txt){
+    var items=parseCSV(txt).slice(1).filter(function(r){return r[0]&&r[2]&&/^(true|1|○|はい|公開)$/i.test((r[4]||"").trim())});
+    if(!items.length)return;
+    box.innerHTML="";box.className="voices"+(items.length===1?" one":"");
+    items.slice(0,12).forEach(function(r){
+      var v=document.createElement("div");v.className="voice real";
+      var ph=(r[3]||"").trim();
+      if(/^(https:\/\/|[\w\-]+\.(jpe?g|png|webp)$)/i.test(ph)){var im=document.createElement("img");im.className="av";im.alt=r[0];im.loading="lazy";im.src=ph;v.appendChild(im)}
+      var t=document.createElement("div");t.className="vt";
+      var b=document.createElement("b");b.textContent=((r[1]||"").trim()?(r[1].trim()+"　"):"")+r[0].trim();t.appendChild(b);
+      t.appendChild(document.createTextNode(r[2].trim()));v.appendChild(t);box.appendChild(v)});
+  }).catch(function(){});
+})();
+</script></body>
 </html>
