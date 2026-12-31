@@ -210,7 +210,27 @@ footer .draft{display:inline-block;background:#fff3d6;color:#8a5a00;padding:2px 
 @keyframes kokuusa{0%,100%{transform:rotate(-3deg)}12%{transform:rotate(4deg)}24%{transform:rotate(-4deg)}36%{transform:rotate(3deg)}48%{transform:rotate(0)}62%{transform:translateY(0) scaleY(1)}68%{transform:translateY(0) scaleY(.94) scaleX(1.04)}78%{transform:translateY(-16px) scaleY(1.04)}88%{transform:translateY(0) scaleY(.96) scaleX(1.03)}94%{transform:translateY(0)}}
 .rabbit.hop{animation:kokuhop .7s ease-out 1}
 @keyframes kokuhop{0%{transform:translateY(0) scaleY(.92)}40%{transform:translateY(-26px) scaleY(1.06)}70%{transform:translateY(0) scaleY(.95)}100%{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.rabbit,.rabbit.hop{animation:none}}.voice.real{display:flex;gap:18px;align-items:flex-start}.voice.real .av{flex:0 0 84px;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(30,80,140,.18)}.voice.real .vt{flex:1;min-width:0}@media(max-width:560px){.voice.real{gap:12px}.voice.real .av{flex-basis:64px;width:64px;height:64px}}.voice.real .vt{white-space:pre-line}</style>
+@media(prefers-reduced-motion:reduce){.rabbit,.rabbit.hop{animation:none}}.voice.real{display:flex;gap:18px;align-items:flex-start}.voice.real .av{flex:0 0 84px;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(30,80,140,.18)}.voice.real .vt{flex:1;min-width:0}@media(max-width:560px){.voice.real{gap:12px}.voice.real .av{flex-basis:64px;width:64px;height:64px}}.voice.real .vt{white-space:pre-line}
+/* ===== 新春仕様 2027 ===== */
+.ny-top{position:relative;z-index:5;background:linear-gradient(90deg,#124d7a,#1f86c9 50%,#124d7a);color:#fff;text-align:center;padding:9px 12px;font-weight:700;letter-spacing:.18em;font-size:14px;overflow:hidden}
+.ny-top b{color:#ffd86b;font-size:1.15em;letter-spacing:.3em;margin-right:.6em}
+.ny-top:before,.ny-top:after{content:"";position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px);pointer-events:none}
+.ny-top:before{left:0}.ny-top:after{right:0}
+.ny-spark{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ny-spark i{position:absolute;top:-20px;width:10px;height:10px;background:radial-gradient(circle,#fff 0 30%,rgba(255,225,130,.9) 31% 55%,transparent 60%);border-radius:50%;opacity:0;animation:nyfall linear infinite}
+@keyframes nyfall{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.9}100%{transform:translateY(105vh) translateX(40px);opacity:0}}
+.ny-greet{background:linear-gradient(180deg,#fff,#f4fbff);padding:56px 0 40px;position:relative}
+.ny-card{max-width:860px;margin:0 auto;background:#fff;border:2px solid #f0d58a;border-radius:20px;padding:34px 30px 30px;position:relative;box-shadow:0 10px 30px rgba(31,134,201,.10)}
+.ny-card:before{content:"";position:absolute;inset:8px;border:1px solid #f6e5b3;border-radius:14px;pointer-events:none}
+.ny-card .ny-k{display:block;text-align:center;font-size:13px;letter-spacing:.4em;color:#b98a1b;font-weight:700}
+.ny-card h2{margin:6px 0 16px;text-align:center;font-size:clamp(26px,4.4vw,38px);color:var(--gd);letter-spacing:.14em}
+.ny-card h2 span{color:#c9961f}
+.ny-card p{margin:0 0 .9em;line-height:2.05;color:var(--ink);font-size:15.5px}
+.ny-card .sig{text-align:right;margin:1.2em 0 0;font-weight:700;color:var(--gd)}
+.ny-card .sig small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+@media(max-width:640px){.ny-top{font-size:12px;letter-spacing:.1em;text-align:left;padding-left:14px}.ny-top .ny-d{display:none}.ny-card{padding:28px 18px 24px;margin:0 14px}.ny-card p{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.ny-spark{display:none}}
+</style>
 <!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WV2G38QN"></script>
 <script>
@@ -220,6 +240,7 @@ footer .draft{display:inline-block;background:#fff3d6;color:#8a5a00;padding:2px 
 </script>
 </head>
 <body>
+<div class="ny-top"><b>謹賀新年</b>2027<span class="ny-d">　令和9年　元旦</span></div>
 
 <nav class="pill" aria-label="メニュー">
   <a class="on" href="#top">TOP</a>
@@ -242,6 +263,8 @@ footer .draft{display:inline-block;background:#fff3d6;color:#8a5a00;padding:2px 
   <div class="ph" role="img" aria-label="笑顔の森田しおり"></div>
   <div class="tint"></div>
   <div class="band"></div><div class="band2"></div>
+  <div class="ny-spark" aria-hidden="true"><i style="left:5%;animation-duration:9.0s;animation-delay:-1.0s;transform:scale(0.80)"></i><i style="left:14%;animation-duration:12.0s;animation-delay:-6.0s;transform:scale(1.10)"></i><i style="left:24%;animation-duration:10.0s;animation-delay:-3.0s;transform:scale(0.70)"></i><i style="left:33%;animation-duration:13.0s;animation-delay:-9.0s;transform:scale(1.00)"></i><i style="left:43%;animation-duration:9.5s;animation-delay:-5.0s;transform:scale(0.90)"></i><i style="left:52%;animation-duration:11.5s;animation-delay:-2.0s;transform:scale(1.20)"></i><i style="left:61%;animation-duration:10.0s;animation-delay:-8.0s;transform:scale(0.70)"></i><i style="left:70%;animation-duration:12.5s;animation-delay:-4.0s;transform:scale(1.00)"></i><i style="left:79%;animation-duration:9.0s;animation-delay:-7.0s;transform:scale(0.90)"></i><i style="left:88%;animation-duration:11.0s;animation-delay:-0.0s;transform:scale(1.10)"></i><i style="left:95%;animation-duration:13.0s;animation-delay:-10.0s;transform:scale(0.80)"></i></div>
+
 
   <div class="badge">奈良県議会議員選挙　公認内定予定候補者（生駒市・新人）</div>
   <div class="name-v">
@@ -259,6 +282,19 @@ footer .draft{display:inline-block;background:#fff3d6;color:#8a5a00;padding:2px 
 </header>
 
 <main>
+  <section id="newyear" class="ny-greet">
+    <div class="wrap">
+      <div class="ny-card">
+        <span class="ny-k">HAPPY NEW YEAR 2027</span>
+        <h2><span>謹賀新年</span>　新年のごあいさつ</h2>
+        <p>あけましておめでとうございます。<br>旧年中は、多くの皆さまに温かく見守っていただき、ありがとうございました。</p>
+        <p>双子の子育ての中で感じる「ここが困る」「こうなったらいいな」という身近な思いを大切にしながら、日々の活動や考えを、このサイトやSNSでお伝えしていきます。</p>
+        <p>皆さまにとって、健やかで穏やかな一年になりますように。<br>本年も、どうぞよろしくお願いいたします。</p>
+        <p class="sig">森田 しおり<small>2027年 元旦</small></p>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="alt slant-top">
     <div class="wrap">
       <div class="hd"><p class="en">60 SECONDS</p><h2>60秒でわかる 森田しおり</h2></div>
